@@ -1,0 +1,60 @@
+{
+  "network": "CKB testnet (Pudge) via Fiber Network fnn v0.10.1",
+  "chain_hash": "0x10639e0895502b5688a6be8cf69460d76541bfa4821629d86d62ba0aae3f9606",
+  "node1_petani": {
+    "pubkey": "02caedc1ff435aafa0d0b4dbd9e5508c51688cabddef7033c906d584a0e9be1007",
+    "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq0hdhz870g8f2fufar29qquk4hhzqk85pcdvfyg6"
+  },
+  "node2_karetpay": {
+    "pubkey": "039850467d095ce407a49002514e828c96773d8004bed1f3b21336105fc6f54e95",
+    "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqtlj977q4fm3egm5t8svv0rtk4ur4uw46gzrjfzt"
+  },
+  "channel": {
+    "channel_id": "0x41d4c18f7b154d69ed4d9f49d488206bb477e33c57a0a8ffb478cdcb30a9565e",
+    "funding_ckb": 500,
+    "state_before_payments": "ChannelReady",
+    "local_balance_ckb_after": 392.0,
+    "remote_balance_ckb_after": 8.0,
+    "funding_tx_hash": "0x2d71d2a32305538c784bd330200f1d720953c543626c044150341de830e70994"
+  },
+  "payments": [
+    {
+      "product": "harga",
+      "amount_ckb": 1,
+      "invoice_address": "fibt1000000001pev6vkdfkc2gfw0pmm6vkmw2uvtxnv3atv3svfp0pgsr69ffxwj5e9uj39xs4uwee3uk8f753knde76lss2pwhng3k5pw5tpsdu27ax0kr2sr0cerkd3zntkavra2ydc3stwtwh6ahmzp78k2j79x68ggm65xh030j4e3p526cf9uvem8c7pc792f5dtv0gnuamkcz3wmm6myp53x57u0cjqu63n0v4eu5wcsspyy65e5xmz74k5ql87969l6dmyqnz32se6klxgsahdm8au9jnvqjr2vfscr046arz85x2rcqwnwxefx688f9zf7ra7wczq0xtkx44p49e2a5l7f7325x5g2zmzp3q3h6j4nf47spzauelz",
+      "payment_hash": "0xae00c9d3a7cd864164c8798466dd49fa5b0d75e8c7ab448a4f3f59f9fb8f3791",
+      "status": "Success",
+      "fee_shannons": 0,
+      "elapsed_ms": 579,
+      "created_at": "2026-12-18T02:13:22.550314+00:00"
+    },
+    {
+      "product": "pembeli",
+      "amount_ckb": 2,
+      "invoice_address": "fibt2000000001pe5ev6vecczgfw0pnm6vk23furkq7c9t253dw0933qnea5fjqr2a93pf5vky4ulq9dqk2j6f6z8x0mzremfs3375r24ran0vp0mx46w4zz34c55nts4nmhxnpshkyszplme2sawtzetl6dg352etvxa0kqdkw263v8553ut2stt666g0p54vcejdt559us0yz2yh0e0ahatvzevvvwygy77eu4frn7ldesa9vx3f0cfevc87swnw7xqzxa7xgc6t0wfwwm47ujyy2fk57gfqtnlma63m29j3kzt533w5r7gmqdw9clmrzk6nq4mf8qdmwgnawxnkzw0kmpuknkcv9u0ntf36pt7r8zqwak59n5vmmdqsq9v647w",
+      "payment_hash": "0xb7c10dc8a1ba276ec39f8b47447a693e355c92b96e1adccf8e6b335b23dc65cb",
+      "status": "Success",
+      "fee_shannons": 0,
+      "elapsed_ms": 644,
+      "created_at": "2026-12-18T02:13:23.249532+00:00"
+    },
+    {
+      "product": "konsultasi",
+      "amount_ckb": 5,
+      "invoice_address": "fibt5000000001p6qhaqvpmhkgfw0pnm6vhqe0nhkeyu6wfzhy70qtgwftcydra0zlc3e2x70zarj00798gvwfz4sn3873rp3g7kx3n22wrgdsc8w0xgljjuydpdqqk4ve8mwhlfccwasmmcwjacv6lsfrmwvgud6spwqyuher8u3x700cw6fe0qv5mmg9jrj2q29g8n3sm5m4cpmad4zzkhxwcxcg3m6jazu977yk0397hes5kgl43r0d45l6wcjqa4txh26mnr5nra8xmqcdus4huqgpzrs39rsexh54usw3aawvd05fj7t9ar9d9f6q6xafxfl5qx5f2jgtaf9fznaendmmx5eckh8a6gxjvlrqvrk9e0gr0aesgqpgj562spn0flkx",
+      "payment_hash": "0x1854ccbd531fed3d0f88ffb7f1046cc2ab2a597bdbcba25c50f94bab22a53565",
+      "status": "Success",
+      "fee_shannons": 0,
+      "elapsed_ms": 601,
+      "created_at": "2026-12-18T02:13:23.894609+00:00"
+    }
+  ],
+  "faucet": {
+    "amount_ckb_each": 10000,
+    "tx_hash": "0xae9e4d87c980b06ad06d73573d7a4634b3dd39b1686bf8a960ad536411b4590b",
+    "claim_ids": [
+      710593,
+      710594
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+.nodes/
+.tools/
+__pycache__/
+*.log
+*.pid

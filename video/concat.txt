@@ -1,0 +1,17 @@
+file '/home/hatch/workspace/fiber-hackathon/video/slides/slide00.png'
+duration 8
+file '/home/hatch/workspace/fiber-hackathon/video/slides/slide01.png'
+duration 10
+file '/home/hatch/workspace/fiber-hackathon/video/slides/slide02.png'
+duration 10
+file '/home/hatch/workspace/fiber-hackathon/video/slides/slide03.png'
+duration 10
+file '/home/hatch/workspace/fiber-hackathon/video/slides/slide04.png'
+duration 10
+file '/home/hatch/workspace/fiber-hackathon/video/slides/slide05.png'
+duration 12
+file '/home/hatch/workspace/fiber-hackathon/video/slides/slide06.png'
+duration 10
+file '/home/hatch/workspace/fiber-hackathon/video/slides/slide07.png'
+duration 10
+file '/home/hatch/workspace/fiber-hackathon/video/slides/slide07.png'
