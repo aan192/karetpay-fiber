@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KaretPay — Bayar per Laporan Harga Karet via Fiber Network</title>
+<style>
+  :root{--bg:#0d1512;--card:#16211b;--line:#294034;--txt:#e8f2ea;--mut:#9db8a6;--acc:#37c978;--acc2:#f2c14e}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+  header{padding:28px 20px 8px;max-width:980px;margin:auto}
+  h1{margin:0;font-size:34px} h1 span{color:var(--acc)} .sub{color:var(--mut);max-width:720px;line-height:1.55}
+  .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--acc2);margin:6px 6px 0 0}
+  main{max-width:980px;margin:auto;padding:16px 20px 40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{margin:0 0 6px} .price{font-size:22px;color:var(--acc);font-weight:700}
+  .price small{font-size:12px;color:var(--mut);font-weight:400}
+  button{background:var(--acc);color:#06220f;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;width:100%;margin-top:12px}
+  button:disabled{opacity:.45;cursor:wait} button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+  #paybox{display:none;margin-top:18px;background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:18px}
+  code{word-break:break-all;background:#0a100d;border:1px solid var(--line);border-radius:8px;padding:10px;display:block;font-size:12px;line-height:1.5}
+  .steps{color:var(--mut);line-height:1.9;font-size:14px} .steps b{color:var(--txt)}
+  #unlocked{display:none;margin-top:14px;border:1px solid var(--acc2);border-radius:12px;padding:16px;background:#1d2113}
+  table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+  footer{max-width:980px;margin:auto;padding:0 20px 34px;color:var(--mut);font-size:13px;line-height:1.6}
+  a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌿 Karet<span>Pay</span></h1>
+  <p class="sub">Petani karet tidak perlu langganan bulanan. Bayar <b>per laporan</b> saja —
+  harga bokar hari ini, pembeli terdekat, atau konsultasi penyuluh per menit —
+  dengan micropayment <b>Fiber Network</b> di atas CKB: instan, biaya nyaris nol, tanpa kartu kredit.</p>
+  <span class="badge">Fiber Network · CKB Testnet (Pudge)</span>
+  <span class="badge">fnn v0.10.1 · 2 node</span>
+  <span class="badge" id="mode">mode: memeriksa…</span>
+</header>
+<main>
+  <div class="grid" id="products"></div>
+
+  <section id="paybox">
+    <h3 id="paytitle">Invoice Fiber</h3>
+    <div class="steps" id="steps"></div>
+    <code id="invoice">—</code>
+    <button id="paybtn">Bayar invoice ini (node petani → node KaretPay)</button>
+    <button class="ghost" id="copybtn">Salin invoice</button>
+    <div id="unlocked"></div>
+  </section>
+
+  <section class="card" style="margin-top:18px">
+    <h3>Kenapa Fiber, bukan transfer biasa?</h3>
+    <p class="sub">Satu laporan seharga recehan tidak masuk akal dibayar dengan transfer on-chain
+    (fee + menunggu konfirmasi) apalagi langganan. Channel Fiber dibuka sekali, lalu tiap laporan
+    dibayar off-chain dalam hitungan detik lewat invoice <code style="display:inline;padding:1px 5px">fibt1…</code>,
+    dan saldo channel bisa ditutup/disetel ke CKB kapan saja. Di demo ini channel dibuka antara
+    node petani dan node KaretPay di testnet — bukti invoice, payment hash, dan log RPC ada di folder
+    <code style="display:inline;padding:1px 5px">evidence/</code> repo.</p>
+  </section>
+</main>
+<footer>
+  Demo hackathon “Show Me the Use Case” (Fiber Network Product Hackathon).
+  Semua pembayaran di halaman ini memakai <b>CKB testnet</b> tanpa nilai uang.
+  Harga laporan contoh bersifat ilustrasi, bukan data harga pasar langsung.
+</footer>
+
+<script>
+const PRODUCTS = [
+  {id:"harga", icon:"📈", name:"Laporan Harga Bokar Hari Ini", ckb:1,
+   desc:"Harga karet (bokar) di pengepul & pabrik sekitar Lampung Tengah, diperbarui pagi ini.",
+   content:`<h3>📈 Laporan terbuka</h3><table>
+     <tr><th>Pembeli</th><th>Bokar basah</th><th>Bokar kering</th></tr>
+     <tr><td>Pengepul Bandar Surabaya</td><td>Rp 9.800/kg</td><td>Rp 13.400/kg</td></tr>
+     <tr><td>Pabrik crumb rubber (gerbang)</td><td>Rp 10.250/kg</td><td>Rp 14.100/kg</td></tr>
+     <tr><td>Tengkulak keliling</td><td>Rp 8.900/kg</td><td>Rp 12.200/kg</td></tr></table>
+     <p style="color:var(--mut);font-size:13px">Contoh isi laporan untuk demo — bukan data pasar langsung.
+     Selisih gerbang pabrik vs tengkulak ≈ Rp 1.350/kg: untuk 100 kg, itu Rp 135.000.</p>`},
+  {id:"pembeli", icon:"🗺️", name:"Peta Pembeli Terdekat", ckb:2,
+   desc:"Siapa membeli paling mahal minggu ini dalam radius 15 km, plus jam timbangnya.",
+   content:`<h3>🗺️ Peta pembeli terbuka</h3><p>3 pembeli aktif radius 15 km. Harga tertinggi minggu ini
+     di gerbang pabrik; timbang buka 06.00–15.00 WIB. (Isi contoh untuk demo.)</p>`},
+  {id:"konsultasi", icon:"🧑‍🌾", name:"Konsultasi Penyuluh — 1 menit", ckb:5,
+   desc:"Tanya jawab soal jamur akar putih, pupuk, atau peremajaan. Bayar per menit, berhenti kapan saja.",
+   content:`<h3>🧑‍🌾 Sesi konsultasi dimulai</h3><p>Timer 1 menit berjalan. Di produk nyata tiap menit
+     berikutnya adalah invoice Fiber baru — petani hanya membayar menit yang dipakai. (Demo.)</p>`},
+];
+let current = null, liveMode = false;
+const $ = id => document.getElementById(id);
+
+$("products").innerHTML = PRODUCTS.map(p => `
+  <article class="card"><h3>${p.icon} ${p.name}</h3>
+  <p class="sub">${p.desc}</p>
+  <div class="price">${p.ckb} CKB <small>testnet · per ${p.id==="konsultasi"?"menit":"laporan"}</small></div>
+  <button onclick="buy('${p.id}')">Beli — buat invoice Fiber</button></article>`).join("");
+
+fetch("/api/status").then(r=>{ if(!r.ok) throw 0; return r.json(); })
+  .then(s=>{ liveMode = true;
+    $("mode").textContent = `mode: LIVE — node petani ${s.node1.slice(0,10)}… ↔ KaretPay ${s.node2.slice(0,10)}… · channel ${s.channel_state}`;
+  })
+  .catch(()=>{ $("mode").textContent = "mode: hosted statis — putar bukti pembayaran testnet asli"; });
+
+function step(html){ $("steps").innerHTML += `<div>${html}</div>`; }
+
+async function buy(id){
+  const p = PRODUCTS.find(x=>x.id===id); current = p;
+  $("paybox").style.display = "block"; $("unlocked").style.display = "none";
+  $("paytitle").textContent = `Invoice — ${p.name} (${p.ckb} CKB testnet)`;
+  $("steps").innerHTML = ""; $("invoice").textContent = "membuat invoice…";
+  $("paybtn").disabled = true; $("paybox").scrollIntoView({behavior:"smooth"});
+  if (liveMode){
+    const r = await fetch("/api/invoice",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({product:p.id})}).then(r=>r.json());
+    current.invoice = r.invoice_address;
+    $("invoice").textContent = r.invoice_address;
+    step(`1️⃣ Node KaretPay membuat invoice <b>${p.ckb} CKB</b> (fibt1…)`);
+    step("2️⃣ Menunggu pembayaran dari node petani…");
+    $("paybtn").disabled = false; $("paybtn").textContent = "Bayar invoice ini (node petani → node KaretPay)";
+  } else {
+    const ev = await fetch("evidence.json").then(r=>r.json()).catch(()=>null);
+    const rec = ev && ev.payments.find(x=>x.product===p.id) || (ev && ev.payments[0]);
+    if(!rec){ $("invoice").textContent = "evidence.json belum tersedia di salinan statis ini."; return; }
+    current.invoice = rec.invoice_address;
+    $("invoice").textContent = rec.invoice_address;
+    step(`1️⃣ Invoice asli dari node KaretPay (testnet, ${rec.created_at}) · <b>${rec.amount_ckb} CKB</b>`);
+    step(`2️⃣ payment_hash <b>${rec.payment_hash.slice(0,18)}…</b> — klik untuk memutar bukti pembayarannya.`);
+    $("paybtn").disabled = false; $("paybtn").textContent = "▶ Putar bukti pembayaran testnet";
+    current.record = rec;
+  }
+}
+
+$("paybtn").onclick = async () => {
+  $("paybtn").disabled = true;
+  if (liveMode){
+    step("3️⃣ Node petani membayar lewat channel Fiber…");
+    const r = await fetch("/api/pay",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({invoice:current.invoice})}).then(r=>r.json());
+    if (r.status === "Success"){
+      step(`✅ <b>Success</b> — payment_hash ${r.payment_hash.slice(0,18)}… · fee ${r.fee} shannon · ${r.elapsed_ms} ms`);
+      unlock();
+    } else step(`⚠️ Status: ${r.status} ${r.failed_error||""}`);
+  } else {
+    const rec = current.record;
+    step("3️⃣ Node petani membayar lewat channel Fiber (rekaman log RPC)…");
+    await new Promise(res=>setTimeout(res,700));
+    step(`✅ <b>${rec.status}</b> — payment_hash ${rec.payment_hash.slice(0,18)}… · fee ${rec.fee_shannons} shannon`);
+    unlock();
+  }
+  $("paybtn").disabled = false;
+};
+$("copybtn").onclick = () => navigator.clipboard && navigator.clipboard.writeText($("invoice").textContent);
+function unlock(){ const u=$("unlocked"); u.innerHTML=current.content; u.style.display="block"; }
+</script>
+</body>
+</html>
